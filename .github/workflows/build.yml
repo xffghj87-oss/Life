@@ -12,6 +12,9 @@ jobs:
       - run: unzip -o life-os.zip
       - run: npm install
       - run: npx cap add android
+      - run: |
+          sed -i 's#<application#<uses-permission android:name="android.permission.RECORD_AUDIO"/><uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/><application#' android/app/src/main/AndroidManifest.xml
+          grep -q RECORD_AUDIO android/app/src/main/AndroidManifest.xml
       - run: cp MainActivity.java android/app/src/main/java/com/lifeos/app3/
       - run: mkdir -p ~/.android && cp debug.keystore ~/.android/
       - run: cd android && ./gradlew assembleDebug
